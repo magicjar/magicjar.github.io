@@ -34,6 +34,7 @@ export const experience = [
         name: 'DADOO',
         detail: 'Android, iOS, PC',
         points: [
+          'Reached 100K+ downloads and a 4.7 rating on Google Play.',
           'Started as the only programmer and designed the underlying systems.',
           'Built real-time matches with Photon PUN 2, including bots and reconnection for dropped players.',
           'Built the online backend with PlayFab and wrote its Azure Functions, covering accounts, shop, currency, rewards, leaderboards, matchmaking and events.',

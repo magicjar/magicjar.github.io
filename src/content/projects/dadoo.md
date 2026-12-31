@@ -34,6 +34,8 @@ links:
 
 An online multiplayer snakes and ladders party game with skill cards, traps and mascots with unique powers. Winner of **Best Made in Indonesia** in Google Play's Best of 2024.
 
+It has over 100K downloads on Google Play and a 4.7 rating.
+
 ## What I did
 
 - Started as the project's only programmer and designed its underlying systems.
