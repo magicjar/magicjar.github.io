@@ -24,6 +24,7 @@ export const experience = [
       {
         name: 'Mini Tank Mayhem',
         detail: 'Steam, Microsoft Store, Xbox Series X|S',
+        result: 'Rated Very Positive on Steam, 88% positive reviews',
         points: [
           "Built card effects, UI, animations, debugging tools and analytics on top of the team's core card system.",
           "Designed a platform layer for achievements and store features, so adding a store doesn't mean changing game code.",

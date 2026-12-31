@@ -205,7 +205,7 @@ details { margin-bottom: 1rem; }
   @page :first { margin-top: 0; }
   :root, :root[data-theme='dark'] { color-scheme: light; --bg: #fff; --ink: #000; --soft: #555; --line: #ccc; --card: #fff; --link: #000; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { font: 9pt/1.38 'Segoe UI', system-ui, 'Helvetica Neue', Arial, sans-serif; }
+  body { font: 9pt/1.35 'Segoe UI', system-ui, 'Helvetica Neue', Arial, sans-serif; }
   a { text-decoration: none; }
   .no-print { display: none !important; }
   .print-only { display: block; }
@@ -230,8 +230,8 @@ details { margin-bottom: 1rem; }
   .card h4 { font-size: 9pt; margin: 1.8mm 0 0.3mm; break-after: avoid; }
   .card p { margin: 0 0 1mm; }
   .small { font-size: 9pt; }
-  .result { margin: 0 0 0.5mm; }
-  .job, .card dl div { display: grid; grid-template-columns: 34mm 1fr; gap: 0; }
+  .card .result { margin: 0 0 0.3mm; }
+  .job, .card dl div { display: grid; grid-template-columns: 32mm 1fr; gap: 0; }
   .job + .job { border: 0; margin-top: 3mm; padding: 0; }
   .years { background: none; color: #000; padding: 0; margin: 0.4mm 0 0; }
   .card dl div { margin-bottom: 0.6mm; break-inside: avoid; }
