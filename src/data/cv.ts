@@ -23,6 +23,15 @@ export const experience = [
     note: 'Game Programmer (2022–2023), Lead Programmer (2024), Senior Game Programmer (2025–2026)',
     groups: [
       {
+        name: 'Mini Tank Mayhem',
+        detail: 'Steam, Microsoft Store, Xbox Series X|S',
+        points: [
+          "Built card effects, UI, animations, debugging tools and analytics on top of the team's core card system.",
+          'Designed a platform layer for achievements and store features, so a new store needs one integration.',
+          'Implemented cloud saves and published the game to each store.',
+        ],
+      },
+      {
         name: 'DADOO',
         detail: 'Android, iOS, PC',
         points: [
@@ -30,15 +39,6 @@ export const experience = [
           'Built real-time matches with Photon PUN 2 and the online backend with PlayFab.',
           'Built reconnection that brings dropped players back in sync with the match.',
           'Created an extensible skill card system, so designers can make card variations in the Unity Inspector.',
-        ],
-      },
-      {
-        name: 'Mini Tank Mayhem',
-        detail: 'Steam, Microsoft Store, Xbox Series X|S',
-        points: [
-          "Built card effects, UI, animations, debugging tools and analytics on top of the team's core card system.",
-          'Designed a platform layer for achievements and store features, so a new store needs one integration.',
-          'Implemented cloud saves and published the game to each store.',
         ],
       },
       {

@@ -40,6 +40,15 @@ const shot = { widths: [480, 800, 1280], sizes: '(max-width: 768px) 92vw, 640px'
       <h2 class="page-title">Recent work</h2>
       <div class="showcase">
         <article>
+          <Image src={tank.image!} alt="Mini Tank Mayhem screenshot" {...shot} />
+          <div>
+            <h3><strong>Mini Tank Mayhem</strong> - {tank.kind}</h3>
+            <p>A roguelike where you build a deck and defend against waves of alien invaders.</p>
+            <p>I built card effects, UI and cloud saves on top of the team's core system, then published the game on all three stores. I also automated the Steam builds and uploads.</p>
+            <p class="actions"><a class="button" href="/portfolios/mini-tank-mayhem">What I did</a></p>
+          </div>
+        </article>
+        <article class="flip">
           <Image src={dadoo.image!} alt="DADOO screenshot" {...shot} />
           <div>
             <h3><strong>DADOO</strong> - {dadoo.kind}</h3>
@@ -47,15 +56,6 @@ const shot = { widths: [480, 800, 1280], sizes: '(max-width: 768px) 92vw, 640px'
             <p>Online snakes and ladders, with skill cards for ruining your friends' plans.</p>
             <p>I designed the systems behind it, including the online matches and the skill cards. The hardest part was reconnecting dropped players and getting them back in sync with the match.</p>
             <p class="actions"><a class="button" href="/portfolios/dadoo">What I did</a></p>
-          </div>
-        </article>
-        <article class="flip">
-          <Image src={tank.image!} alt="Mini Tank Mayhem screenshot" {...shot} />
-          <div>
-            <h3><strong>Mini Tank Mayhem</strong> - {tank.kind}</h3>
-            <p>A roguelike where you build a deck and defend against waves of alien invaders.</p>
-            <p>I built card effects, UI and cloud saves on top of the team's core system, then published the game on all three stores. I also automated the Steam builds and uploads.</p>
-            <p class="actions"><a class="button" href="/portfolios/mini-tank-mayhem">What I did</a></p>
           </div>
         </article>
       </div>
