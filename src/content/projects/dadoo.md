@@ -26,6 +26,8 @@ links:
     url: https://play.google.com/store/apps/details?id=com.algorocks.dadoo
   - label: Download on the App Store
     url: https://apps.apple.com/app/id6499292120
+  - label: View on Steam
+    url: https://store.steampowered.com/app/2230290
 ---
 
 An online multiplayer snakes and ladders party game with skill cards, traps and mascots with unique powers. Winner of **Best Made in Indonesia** in Google Play's Best of 2024.
