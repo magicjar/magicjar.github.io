@@ -1,5 +1,5 @@
 ---
 layout: resume-printable
-title: Curiculum Vitae
+title: Curriculum Vitae
 permalink: /resume-printable
 ---
