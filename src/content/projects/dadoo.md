@@ -8,6 +8,7 @@ tech:
   - C#
   - Photon PUN 2
   - PlayFab
+  - Azure Functions
 platforms:
   - Android
   - iOS
@@ -32,8 +33,12 @@ An online multiplayer snakes and ladders party game with skill cards, traps and 
 ## What I did
 
 - Started as the project's only programmer and designed its underlying systems.
-- Built real-time matches with Photon PUN 2, and used PlayFab for the online backend.
+- Built real-time matches with Photon PUN 2, including bots.
+- Built the online backend with PlayFab: accounts, shop, currency, rewards, leaderboards, matchmaking and events.
+- Wrote the Azure Functions behind the PlayFab integration. The web team handled the Azure setup.
 - Built reconnection, which was the hardest part: dropped players return with their position and match state in sync.
-- Designed the skill cards around shared abstractions. Programmers add a new effect by extending a class, and designers make variations by changing values in the Unity Inspector.
+- Designed the skill cards around shared abstractions. A new effect means extending a class, and a variation only needs different values in the Unity Inspector.
+- Built the tutorial.
+- Integrated ads and in-app purchases, using Essential Kit for the purchases.
 - Handled platform-specific work for Android, iOS and PC.
 - Automated builds, store uploads and tester notifications.
