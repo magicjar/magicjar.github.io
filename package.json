@@ -1,15 +1,21 @@
 {
+  "name": "magicjar-portfolio",
+  "type": "module",
+  "private": true,
   "scripts": {
-    "postinstall": "npm run copy-bootstrap && npm run copy-jquery && npm run copy-isotope",
-    "copy-bootstrap": "shx cp -r node_modules/bootstrap/scss/* _sass/bootstrap && shx cp -r node_modules/bootstrap/dist/js/bootstrap.min*{js,map} assets/js",
-    "copy-jquery": "shx cp -r node_modules/jquery/dist/jquery.min*{js,map} assets/js",
-    "copy-isotope": "shx cp -r node_modules/isotope-layout/dist/isotope.pkgd.min*{js,map} assets/js"
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "bootstrap": "^4.6.1",
-    "isotope-layout": "^3.0.6",
-    "jquery": "^3.6.0",
-    "shx": "^0.3.3",
-    "super-tiny-icons": "^0.4.0"
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
+    "@fontsource-variable/instrument-sans": "^6.0.1",
+    "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
   }
 }
