@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Social from '../components/Social.astro';
-import { profile, experience, skills, education, certificates, interests } from '../data/cv';
+import { profile, experience, skills, education } from '../data/cv';
 import fajar from '../assets/images/fajar-large.jpg';
 const games = ['mini-tank-mayhem', 'dadoo', 'crazy-pedicab-driver', 'animal-drifter', 'the-shape', 'storming-area-15'];
 const projects = await getCollection('projects');
@@ -20,12 +20,12 @@ const bare = (u: string) => u.replace('https://', '');
     <div>
       <p>Indonesia</p>
       <p>Available for remote work</p>
-      <p>{profile.site}</p>
+      <p><a href={`https://${profile.site}`}>{profile.site}</a></p>
     </div>
     <ul>
-      <li><img src="/icons/github.svg" alt="" /> {bare(profile.github)}</li>
-      <li><img src="/icons/linkedin.svg" alt="" /> {bare(profile.linkedin)}</li>
-      {profile.email && <li><img src="/icons/email.svg" alt="" /> {profile.email}</li>}
+      <li><img src="/icons/github.svg" alt="" /> <a href={profile.github}>{bare(profile.github)}</a></li>
+      <li><img src="/icons/linkedin.svg" alt="" /> <a href={profile.linkedin}>{bare(profile.linkedin)}</a></li>
+      {profile.email && <li><img src="/icons/email.svg" alt="" /> <a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
     </ul>
   </header>
   <div class="cv wrap">
@@ -57,6 +57,7 @@ const bare = (u: string) => u.replace('https://', '');
               {job.groups.map((g) => (
                 <>
                   {g.name && <h4>{g.name}{g.detail && ` (${g.detail})`}</h4>}
+                  {'result' in g && <p class="result">{g.result}</p>}
                   <ul>{g.points.map((p) => <li>{p}</li>)}</ul>
                 </>
               ))}
@@ -75,10 +76,6 @@ const bare = (u: string) => u.replace('https://', '');
           <div><h3>{education.school}</h3><p>{education.degree}</p></div>
         </div>
       </section>
-      <section class="card">
-        <h2><img class="print-only" src="/icons/certificate.svg" alt="" width="20" height="20" />Certificates</h2>
-        <dl>{certificates.map((c) => <div><dt>{c.year}</dt><dd><a href={c.url}>{c.title}</a> by {c.issuer}</dd></div>)}</dl>
-      </section>
       <section class="card print-only">
         <h2><img class="print-only" src="/icons/binders.svg" alt="" width="20" height="20" />Selected games</h2>
         <ul class="paper-games">
@@ -87,13 +84,7 @@ const bare = (u: string) => u.replace('https://', '');
           ))}
         </ul>
       </section>
-      <section class="card no-print">
-        <h2>Interests</h2>
-        <ul class="interests">
-          {interests.map((i) => <li><img src={`/icons/${i.icon}.svg`} alt="" width="30" height="30" /> {i.name}</li>)}
-        </ul>
-        <p class="small">Icons made by multiple authors from Flaticon.</p>
-      </section>
+      <p class="small no-print">Icons made by multiple authors from Flaticon.</p>
     </div>
   </div>
   <script>

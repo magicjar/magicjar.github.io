@@ -134,9 +134,6 @@ section.card > :last-child { margin-bottom: 0; }
 .card dt { font-weight: 700; }
 .card dd { margin: 0; }
 .card .social { padding: 0; }
-.card .interests { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; padding: 0; margin-bottom: 1.25rem; }
-.interests li { display: flex; align-items: center; gap: 0.5rem; }
-:root[data-theme='dark'] .interests img { filter: brightness(0) invert(0.75); }
 
 /* Blog posts */
 .post { max-width: 50rem; }
@@ -196,6 +193,8 @@ details { margin-bottom: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+.result { margin: 0 0 0.35rem; font-style: italic; }
+
 /* Printed CV, after the original printable page: dark header, icons and a date column. */
 @media print {
   @page { size: A4; margin: 10mm 0; }
@@ -212,6 +211,7 @@ details { margin-bottom: 1rem; }
   .paper-header p { margin: 0 0 1mm; }
   .paper-header .name { font-size: 19pt; font-weight: 700; line-height: 1.15; }
   .paper-header .job-title { font-size: 13pt; }
+  .paper-header a { color: inherit; }
   .paper-header ul { list-style: none; margin: 0; padding: 0; }
   .paper-header li { display: flex; align-items: center; gap: 2mm; }
   .paper-header li + li { margin-top: 1.2mm; }
@@ -226,6 +226,7 @@ details { margin-bottom: 1rem; }
   .card h4 { font-size: 9pt; margin: 1.8mm 0 0.3mm; break-after: avoid; }
   .card p { margin: 0 0 1mm; }
   .small { font-size: 9pt; }
+  .result { margin: 0 0 0.5mm; }
   .job, .card dl div { display: grid; grid-template-columns: 34mm 1fr; gap: 0; }
   .job + .job { border: 0; margin-top: 3mm; padding: 0; }
   .years { background: none; color: #000; padding: 0; margin: 0.4mm 0 0; }

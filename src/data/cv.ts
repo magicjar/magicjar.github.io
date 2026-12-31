@@ -7,7 +7,7 @@ export const profile = {
   github: 'https://github.com/magicjar',
   linkedin: 'https://linkedin.com/in/fajarsetya',
   intro:
-    "Unity game programmer who takes games from first prototype to store release. At Algorocks I designed the systems behind DADOO, an online multiplayer game that won Best Made in Indonesia in Google Play's Best of 2024, and helped ship Mini Tank Mayhem on PC and Xbox Series X|S. I work in C# across gameplay, multiplayer, platform integration and build automation.",
+    'Unity programmer with over four years of studio experience and solo games since 2017. First programmer on DADOO, an award-winning online multiplayer game with 100K+ downloads. Experienced in multiplayer, backend, store releases and build automation.',
 };
 
 export const contact = profile.email
@@ -26,19 +26,19 @@ export const experience = [
         detail: 'Steam, Microsoft Store, Xbox Series X|S',
         points: [
           "Built card effects, UI, animations, debugging tools and analytics on top of the team's core card system.",
-          'Designed a platform layer for achievements and store features, so a new store needs one integration.',
+          "Designed a platform layer for achievements and store features, so adding a store doesn't mean changing game code.",
           'Implemented cloud saves and published the game to each store.',
         ],
       },
       {
         name: 'DADOO',
         detail: 'Android, iOS, PC',
+        result: 'Google Play Best Made in Indonesia 2024, 100K+ downloads, 4.7 rating',
         points: [
-          'Reached 100K+ downloads and a 4.7 rating on Google Play.',
           'Started as the only programmer and designed the underlying systems.',
           'Built real-time matches with Photon PUN 2, including bots and reconnection for dropped players.',
           'Built the online backend with PlayFab and wrote its Azure Functions, covering accounts, shop, currency, rewards, leaderboards, matchmaking and events.',
-          'Created an extensible skill card system with values that are easy to change in the Unity Inspector.',
+          'Created an extensible skill card system, where a new effect is added by extending a class.',
           'Built the tutorial and integrated ads and in-app purchases.',
         ],
       },
@@ -53,7 +53,7 @@ export const experience = [
     ],
   },
   {
-    title: 'Independent Game and Web Developer',
+    title: 'Independent Game and Full-Stack Developer',
     company: '',
     period: '2017 – Present',
     note: '',
@@ -63,8 +63,9 @@ export const experience = [
         detail: '',
         points: [
           'Made five Android games in Unity: Crazy Pedicab Driver, Animal Drifter, The Shape?, Storming Area 15 and Underdwellers.',
-          'Designed and built two web applications on my own using C#, .NET and ABP Framework.',
-          'Integrated the OpenAI API into both, and use AI coding tools throughout development.',
+          'Designed, built and launched two web applications on my own using C#, .NET and ABP Framework.',
+          'Integrated the OpenAI API into both applications.',
+          'Run and maintain a Debian server and a Proxmox mini PC, and use n8n to automate data updates.',
           'Published open-source tools, including ABP Localization Sync (C#) and Nusantara Valid (TypeScript).',
         ],
       },
@@ -75,11 +76,11 @@ export const experience = [
 export const skills = [
   { name: 'Game development', items: ['Unity', 'C#', 'Photon PUN 2', 'PlayFab', 'Azure Functions'] },
   { name: 'Publishing', items: ['Google Play', 'App Store', 'Steam', 'Microsoft Store', 'Xbox Series X|S'] },
-  { name: 'DevOps', items: ['GitHub Actions', 'GameCI', 'Git'] },
-  { name: 'Web', items: ['.NET', 'ASP.NET', 'ABP Framework', 'JavaScript', 'TypeScript', 'PHP', 'HTML', 'CSS'] },
+  { name: 'DevOps', items: ['GitHub Actions', 'GameCI', 'Git', 'Linux (Debian)', 'Docker', 'Traefik', 'Cloudflare (Workers, R2, Tunnel)', 'Proxmox', 'n8n'] },
+  { name: 'Full-stack web', items: ['.NET', 'ASP.NET Core MVC', 'Blazor', 'ABP Framework', 'PostgreSQL', 'JavaScript', 'TypeScript'] },
   { name: 'AI', items: ['OpenAI API', 'Claude', 'OpenCode'] },
-  { name: 'Art tools', items: ['Blender', 'Photoshop', 'CorelDRAW'] },
-  { name: 'Languages', items: ['Indonesian (native)', 'English (intermediate)'] },
+  { name: 'Art tools', items: ['Blender', 'Photoshop'] },
+  { name: 'Languages', items: ['Indonesian (native)', 'English (professional reading and writing, intermediate speaking)'] },
 ];
 
 export const education = {
@@ -87,25 +88,3 @@ export const education = {
   school: 'STMIK AMIKOM Yogyakarta',
   period: '2012 – 2016',
 };
-
-export const certificates = [
-  { title: 'C# (Basic)', issuer: 'HackerRank', year: '2022', url: 'https://www.hackerrank.com/certificates/8e7f755445e9' },
-  { title: 'CSS', issuer: 'HackerRank', year: '2022', url: 'https://www.hackerrank.com/certificates/ec872f16ba56' },
-  {
-    title: 'Store Listing Workshop',
-    issuer: 'Google Play Academy',
-    year: '2021',
-    url: '/assets/docs/Google_Play_Academy_Study_Jam_Store_Listing_Workshop_Certificate.pdf',
-  },
-];
-
-export const interests = [
-  { name: 'Open Source', icon: 'open-source' },
-  { name: 'Startups', icon: 'startup' },
-  { name: 'Business', icon: 'data' },
-  { name: 'Gaming', icon: 'game-controller' },
-  { name: 'Movies', icon: 'popcorn' },
-  { name: 'Science Fiction', icon: 'space-ship' },
-  { name: 'Blogging', icon: 'bloging' },
-  { name: 'Coffee', icon: 'coffee' },
-];
