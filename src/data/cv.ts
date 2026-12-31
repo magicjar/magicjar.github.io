@@ -36,16 +36,17 @@ export const experience = [
         detail: 'Android, iOS, PC',
         points: [
           'Started as the only programmer and designed the underlying systems.',
-          'Built real-time matches with Photon PUN 2 and the online backend with PlayFab.',
-          'Built reconnection that brings dropped players back in sync with the match.',
-          'Created an extensible skill card system, so designers can make card variations in the Unity Inspector.',
+          'Built real-time matches with Photon PUN 2, including bots and reconnection for dropped players.',
+          'Built the online backend with PlayFab and wrote its Azure Functions, covering accounts, shop, currency, rewards, leaderboards, matchmaking and events.',
+          'Created an extensible skill card system with values that are easy to change in the Unity Inspector.',
+          'Built the tutorial and integrated ads and in-app purchases.',
         ],
       },
       {
         name: 'Release automation and maintenance',
         detail: '',
         points: [
-          'Automated most builds, store uploads and tester notifications, first with GameCI and later on a self-hosted GitHub Actions runner.',
+          'Automated most builds, store uploads and tester notifications with GameCI and GitHub Actions.',
           "Maintained Grammarian Ltd, an existing game recognised in Google Play's Best of 2022.",
         ],
       },
@@ -61,7 +62,7 @@ export const experience = [
         name: '',
         detail: '',
         points: [
-          'Made five Android games in Unity: Crazy Pedicab Driver, Animal Drifter, The Shape?, Storming Area 15 and Underdwellers.',
+          'Made five Android games in Unity, including Crazy Pedicab Driver and Animal Drifter.',
           'Designed and built two web applications on my own using C#, .NET and ABP Framework.',
           'Published open-source tools, including ABP Localization Sync (C#) and Nusantara Valid (TypeScript).',
         ],
@@ -71,7 +72,7 @@ export const experience = [
 ];
 
 export const skills = [
-  { name: 'Game development', items: ['Unity', 'C#', 'Photon PUN 2', 'PlayFab'] },
+  { name: 'Game development', items: ['Unity', 'C#', 'Photon PUN 2', 'PlayFab', 'Azure Functions'] },
   { name: 'Publishing', items: ['Google Play', 'App Store', 'Steam', 'Microsoft Store', 'Xbox Series X|S'] },
   { name: 'DevOps', items: ['GitHub Actions', 'GameCI', 'Git'] },
   { name: 'Web', items: ['.NET', 'ASP.NET', 'ABP Framework', 'JavaScript', 'TypeScript', 'PHP', 'HTML', 'CSS'] },
