@@ -15,14 +15,10 @@ personalinfo:
   lists:
   - title: Full Name
     value: Fajar Setya Budi
-  - title: Birth
-    value: 23 Oct 1993
-  - title: Address
-    value: Jl. Margorukun II, Krapyak RT05/RW17, Sidoarum, Godean
+  - title: Location
+    value: Indonesia (available for remote work)
   - title: E-mail
     value: fajarsetya@live.com
-  - title: Phone
-    value: +62 896 1386 6384
   - title: Homepage
     value: magicjar.github.io
 
