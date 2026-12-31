@@ -43,6 +43,7 @@ const cover = { widths: [480, 800, 1280], sizes: '(max-width: 768px) 92vw, 640px
           <Image src={tank.image!} alt="Mini Tank Mayhem cover art" {...cover} />
           <div>
             <h3><strong>Mini Tank Mayhem</strong> - {tank.kind}</h3>
+            <p class="award">{tank.stats}</p>
             <p>A roguelike where you build a deck and defend against waves of alien invaders.</p>
             <p>I built card effects, UI and cloud saves on top of the team's core system, then published the game on all three stores. I also automated the Steam builds and uploads.</p>
             <p class="actions"><a class="button" href="/portfolios/mini-tank-mayhem">What I did</a></p>
@@ -52,7 +53,7 @@ const cover = { widths: [480, 800, 1280], sizes: '(max-width: 768px) 92vw, 640px
           <Image src={dadoo.image!} alt="DADOO cover art" {...cover} />
           <div>
             <h3><strong>DADOO</strong> - {dadoo.kind}</h3>
-            <p class="award">{dadoo.award}</p>
+            <p class="award">{dadoo.award}<br />{dadoo.stats}</p>
             <p>Online snakes and ladders, with skill cards for ruining your friends' plans.</p>
             <p>I designed the systems behind it, including the online matches and the skill cards. The hardest part was reconnecting dropped players and getting them back in sync with the match.</p>
             <p class="actions"><a class="button" href="/portfolios/dadoo">What I did</a></p>

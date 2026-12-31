@@ -15,6 +15,7 @@ image: ../../assets/images/portfolios/mini-tank-mayhem-capsule.jpg
 icon: ../../assets/images/portfolios/mini-tank-mayhem-icon.jpg
 summary: A roguelike deck-building tower defense game. I built card features and published it on three stores.
 role: Senior Game Programmer at Algorocks
+stats: Rated Very Positive on Steam
 gallery:
   - ../../assets/images/portfolios/mini-tank-mayhem-1.jpg
   - ../../assets/images/portfolios/mini-tank-mayhem-2.jpg
@@ -28,6 +29,8 @@ links:
 ---
 
 A roguelike deck-building tower defense game where you command a mini tank against waves of alien invaders.
+
+It's rated Very Positive on Steam, with 88% positive reviews.
 
 ## What I did
 

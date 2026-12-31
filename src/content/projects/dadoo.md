@@ -18,6 +18,7 @@ icon: ../../assets/images/portfolios/dadoo-icon.jpg
 summary: Online snakes and ladders with skill cards. I designed the systems behind it.
 role: Game Programmer, then Lead Programmer, at Algorocks
 award: Best Made in Indonesia, Google Play's Best of 2024
+stats: 100K+ downloads and a 4.7 rating on Google Play
 gallery:
   - ../../assets/images/portfolios/dadoo-1.jpg
   - ../../assets/images/portfolios/dadoo-2.jpg
