@@ -16,6 +16,7 @@ icon: ../../assets/images/portfolios/mini-tank-mayhem-icon.jpg
 summary: A roguelike deck-building tower defense game. I built card features and published it on three stores.
 role: Senior Game Programmer at Algorocks
 stats: Rated Very Positive on Steam
+trailer: NcgvxVQsbLc
 gallery:
   - ../../assets/images/portfolios/mini-tank-mayhem-1.jpg
   - ../../assets/images/portfolios/mini-tank-mayhem-2.jpg

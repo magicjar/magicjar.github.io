@@ -1,0 +1,29 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+interface Props { id: string; title: string; poster: ImageMetadata }
+const { id, title, poster } = Astro.props;
+---
+
+{/* A plain link to YouTube until it's clicked, so nothing loads from YouTube before that. */}
+<a class="trailer" href={`https://www.youtube.com/watch?v=${id}`} data-id={id} data-title={`${title} trailer`}>
+  <Image src={poster} alt="" widths={[480, 900, 1280]} sizes="(max-width: 960px) 92vw, 896px" />
+  <span class="pill">▶ Watch the trailer</span>
+</a>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('.trailer').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.className = 'trailer';
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.id}?autoplay=1&rel=0`;
+      frame.title = link.dataset.title!;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      link.replaceWith(frame);
+      frame.focus();
+    });
+  });
+</script>

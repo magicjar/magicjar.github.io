@@ -22,6 +22,7 @@ const projects = defineCollection({
       role: z.string().optional(),
       award: z.string().optional(),
       stats: z.string().optional(),
+      trailer: z.string().optional(),
       links: z.array(z.object({ label: z.string(), url: z.url() })).default([]),
     }),
 });

@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import Trailer from '../../components/Trailer.astro';
 export async function getStaticPaths() {
   // Only the studio games have enough to say for a page of their own.
   const projects = await getCollection('projects', (p) => Boolean(p.data.role));
@@ -21,6 +22,7 @@ const og = await getImage({ src: data.image!, width: 1200, format: 'jpg' });
     <Content />
     <p>Released in {data.date.getUTCFullYear()} on {data.platforms.join(', ')}.</p>
     <p class="actions">{data.links.map((l) => <a class="button" href={l.url}>{l.label}</a>)}</p>
+    {data.trailer && <Trailer id={data.trailer} title={data.title} poster={data.gallery[1]} />}
     <div class="gallery">
       {data.gallery.map((g, i) => <Image class="shot" src={g} alt={`${data.title} screenshot ${i + 1}`} widths={[480, 900]} sizes="(max-width: 700px) 92vw, 440px" />)}
     </div>
