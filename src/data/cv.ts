@@ -2,8 +2,7 @@ export const profile = {
   name: 'Fajar Setya Budi',
   title: 'Senior Game Programmer',
   location: 'Indonesia, available for remote work',
-  // Fill this in to show your address. While it is empty, contact links go to LinkedIn.
-  email: '' as string,
+  email: 'fajarsetya@proton.me' as string,
   site: 'jar.web.id',
   github: 'https://github.com/magicjar',
   linkedin: 'https://linkedin.com/in/fajarsetya',
