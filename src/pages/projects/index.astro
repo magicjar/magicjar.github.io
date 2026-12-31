@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Feature from '../../components/Feature.astro';
+import { newestFirst } from '../../lib';
+const all = newestFirst(await getCollection('projects'));
+const by = (g: string) => all.filter((p) => p.data.group === g);
+---
+
+<Base title="Projects" description="Games, web projects and open-source tools by Fajar Setya Budi.">
+  <div class="wrap page">
+    <h1>Projects</h1>
+    <section>
+      <h2>Games at Algorocks</h2>
+      <div class="features">{by('studio').map((p) => <Feature project={p} />)}</div>
+    </section>
+    <section>
+      <h2>My own games</h2>
+      <ul class="tiles">
+        {by('solo').map((p) => (
+          <li>
+            <a href={`/projects/${p.id}`}>
+              <Image src={p.data.icon!} alt="" width={300} height={300} />
+              <strong>{p.data.title}</strong>
+            </a>
+            <span class="meta">{p.data.kind}, {p.data.date.getUTCFullYear()}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section>
+      <h2>Web and open source</h2>
+      <ul class="rows">
+        {by('tools').map((p) => (
+          <li>
+            <a href={`/projects/${p.id}`}>{p.data.title}</a>
+            <span>{p.data.kind}</span>
+            <span class="meta">{p.data.tech.join(', ')}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>

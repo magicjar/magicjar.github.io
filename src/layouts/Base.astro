@@ -1,0 +1,70 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/instrument-sans';
+import '../styles/global.css';
+import { profile } from '../data/cv';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  lang?: string;
+}
+const {
+  title,
+  description = 'Fajar Setya Budi is a Unity game programmer in Indonesia who builds multiplayer games and ships them to mobile, PC and Xbox.',
+  image,
+  lang = 'en',
+} = Astro.props;
+const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name}, ${profile.title}`;
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
+const canonical = new URL(path, Astro.site);
+const nav = [
+  ['/projects', 'Projects'],
+  ['/cv', 'CV'],
+  ['/blog', 'Blog'],
+];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${profile.name}'s blog`} href="/feed.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header wrap" lang="en">
+      <a class="brand" href="/">{profile.name}</a>
+      <nav aria-label="Main">
+        {nav.map(([href, label]) => (
+          <a href={href} aria-current={path === href || path.startsWith(`${href}/`) ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer wrap" lang="en">
+      <p>© {new Date().getFullYear()} {profile.name}</p>
+      <ul>
+        {profile.email && <li><a href={`mailto:${profile.email}`}>Email</a></li>}
+        <li><a href={profile.github}>GitHub</a></li>
+        <li><a href={profile.linkedin}>LinkedIn</a></li>
+        <li><a href="/fun-stuff">Reviews</a></li>
+        <li><a href="/feed.xml">RSS</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

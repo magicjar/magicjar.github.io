@@ -1,0 +1,18 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate, newestFirst, postPath } from '../../lib';
+const posts = newestFirst(await getCollection('blog'));
+---
+
+<Base title="Blog" description="Posts about Unity and web development, in Indonesian.">
+  <div class="wrap page">
+    <h1>Blog</h1>
+    <p class="lead">Notes on Unity and web development, written in Indonesian.</p>
+    <ul class="posts">
+      {posts.map((p) => (
+        <li><a href={`/blog/${postPath(p)}`} lang="id">{p.data.title}</a><span class="meta">{formatDate(p.data.date)}</span></li>
+      ))}
+    </ul>
+  </div>
+</Base>

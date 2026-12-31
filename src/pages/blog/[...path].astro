@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { formatDate, postPath } from '../../lib';
+export async function getStaticPaths() {
+  return (await getCollection('blog')).map((post) => ({ params: { path: postPath(post) }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+const { title, date, cover } = post.data;
+const og = cover && (await getImage({ src: cover, width: 1200, format: 'jpg' })).src;
+---
+
+<Base title={title} description={title} image={og} lang="id">
+  <article class="wrap page post">
+    <h1>{title}</h1>
+    <p class="meta"><time datetime={date.toISOString()}>{formatDate(date, 'id')}</time></p>
+    {cover && <Image class="cover" src={cover} alt="" widths={[480, 900]} sizes="(max-width: 760px) 92vw, 720px" loading="eager" />}
+    <details>
+      <summary>Daftar isi</summary>
+      <ul>{headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+    </details>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { data } = project;
+---
+
+<article class="feature">
+  {data.image && (
+    <a href={`/projects/${project.id}`} tabindex="-1" aria-hidden="true">
+      <Image src={data.image} alt="" widths={[480, 800, 1280]} sizes="(max-width: 700px) 92vw, 530px" />
+    </a>
+  )}
+  <h3><a href={`/projects/${project.id}`}>{data.title}</a></h3>
+  <p>{data.summary}</p>
+  {data.award && <p class="award">{data.award}</p>}
+  <p class="meta">{data.platforms.join(', ')}</p>
+</article>

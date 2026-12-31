@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Feature from '../components/Feature.astro';
+import { profile, contact } from '../data/cv';
+import { newestFirst } from '../lib';
+import fajar from '../assets/images/fajar-large.jpg';
+
+const all = newestFirst(await getCollection('projects'));
+const studio = all.filter((p) => p.data.group === 'studio');
+const hand = ['the-shape', 'dadoo', 'mini-tank-mayhem', 'crazy-pedicab-driver', 'animal-drifter']
+  .map((id) => all.find((p) => p.id === id)!);
+const og = await getImage({ src: studio[0].data.image!, width: 1200, format: 'jpg' });
+---
+
+<Base image={og.src}>
+  <section class="hero wrap">
+    <div>
+      <h1>I build Unity games and get them into players’ hands.</h1>
+      <p class="lead">
+        I'm Fajar, a senior game programmer from Indonesia. I designed the systems behind DADOO, Google Play's
+        Best Made in Indonesia game of 2024, and helped bring Mini Tank Mayhem to PC and Xbox.
+      </p>
+      <p class="actions">
+        <a class="button" href={contact.href}>{contact.action}</a>
+        <a class="button quiet" href="/cv">Read my CV</a>
+      </p>
+      <p class="meta">Available for remote work.</p>
+    </div>
+    <ul class="hand" aria-label="Games I worked on">
+      {hand.map((p, i) => (
+        <li style={`--i:${i - 2};z-index:${3 - Math.abs(i - 2)}`}>
+          <a href={`/projects/${p.id}`}>
+            <Image src={p.data.icon!} alt="" width={300} height={300} loading="eager" />
+            <span>{p.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <h2>Games at Algorocks</h2>
+    <div class="features">{studio.map((p) => <Feature project={p} />)}</div>
+    <p><a href="/projects">See all projects</a></p>
+  </section>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <h2>What I can take care of</h2>
+        <dl class="abilities">
+          <dt>Multiplayer</dt>
+          <dd>Real-time matches with Photon, a PlayFab backend, and players who can drop out and rejoin.</dd>
+          <dt>Gameplay systems</dt>
+          <dd>Card systems other programmers can extend and designers can tune without waiting for code.</dd>
+          <dt>Store releases</dt>
+          <dd>Achievements, cloud saves and publishing on mobile stores, Steam, the Microsoft Store and Xbox.</dd>
+          <dt>Build automation</dt>
+          <dd>GitHub Actions pipelines that build, upload and tell testers when a version is ready.</dd>
+        </dl>
+      </div>
+      <div>
+        <h2>C# outside games</h2>
+        <p>I've designed and built two web applications on my own with .NET and ABP Framework. I also publish open-source tools.</p>
+        <ul class="plain">
+          <li><a href="/projects/abp-localization-sync">ABP Localization Sync</a><br />A GitHub Action in C# that syncs ABP Framework translations with Google Sheets.</li>
+          <li><a href="/projects/nusantara-valid">Nusantara Valid</a><br />A TypeScript library that validates Indonesian ID formats such as NIK and NIP.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap contact">
+    <Image src={fajar} alt="Portrait of Fajar" width={224} height={224} />
+    <div>
+      <h2>Looking for a game or .NET programmer?</h2>
+      <p>
+        {profile.email && <>Write to <a href={contact.href}>{profile.email}</a> or </>}
+        {profile.email ? 'find' : 'Find'} me on <a href={profile.linkedin}>LinkedIn</a>.
+      </p>
+    </div>
+  </section>
+</Base>
