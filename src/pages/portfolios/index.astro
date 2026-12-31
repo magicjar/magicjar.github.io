@@ -26,7 +26,7 @@ const projects = await Promise.all(
         <article class:list={{ 'no-image': !data.image, flip }}>
           {data.image && (data.image.format === 'gif'
             ? <img src={data.image.src} width={data.image.width} height={data.image.height} alt={`${data.title} preview`} loading="lazy" />
-            : <Image src={data.image} alt={`${data.title} screenshot`} widths={[480, 800, 1280]} sizes="(max-width: 900px) 92vw, 640px" />)}
+            : <Image src={data.image} alt={`${data.title} ${data.role ? 'cover art' : 'screenshot'}`} widths={[480, 800, 1280]} sizes="(max-width: 900px) 92vw, 640px" />)}
           <div>
             <h2><strong>{data.title}</strong> - {data.kind}</h2>
             <ul class="tags">{data.tech.map((t) => <li data-tag={t}>{t}</li>)}</ul>

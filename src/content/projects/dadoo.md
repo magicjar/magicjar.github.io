@@ -13,14 +13,16 @@ platforms:
   - Android
   - iOS
   - PC
-image: ../../assets/images/portfolios/dadoo.jpg
+image: ../../assets/images/portfolios/dadoo-capsule.jpg
 icon: ../../assets/images/portfolios/dadoo-icon.jpg
 summary: Online snakes and ladders with skill cards. I designed the systems behind it.
 role: Game Programmer, then Lead Programmer, at Algorocks
 award: Best Made in Indonesia, Google Play's Best of 2024
 gallery:
+  - ../../assets/images/portfolios/dadoo-1.jpg
   - ../../assets/images/portfolios/dadoo-2.jpg
   - ../../assets/images/portfolios/dadoo-3.jpg
+  - ../../assets/images/portfolios/dadoo-4.jpg
 links:
   - label: Get it on Google Play
     url: https://play.google.com/store/apps/details?id=com.algorocks.dadoo

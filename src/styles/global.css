@@ -104,9 +104,12 @@ sub { font-size: 0.75em; }
 .button:hover { color: var(--link); }
 .case { max-width: 56rem; }
 .case .shot { margin-bottom: 1.5rem; }
+/* Steam capsules are 616px wide, so don't stretch them. */
+.case .cover { display: block; max-width: 616px; margin-inline: auto; }
+.gallery .shot { margin: 0; }
 .case li { margin-bottom: 0.5rem; }
 .case .tags li { margin: 0; }
-.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2rem 0; }
 
 /* CV */
 .cv { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; align-items: start; }

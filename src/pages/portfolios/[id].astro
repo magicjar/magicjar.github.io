@@ -16,13 +16,13 @@ const og = await getImage({ src: data.image!, width: 1200, format: 'jpg' });
   <article class="wrap case">
     <h1 class="page-title"><strong>{data.title}</strong></h1>
     <p class="center">{data.role}</p>
-    <Image class="shot" src={data.image!} alt={`${data.title} screenshot`} widths={[480, 900, 1280]} sizes="(max-width: 960px) 92vw, 900px" loading="eager" />
+    <Image class="shot cover" src={data.image!} alt={`${data.title} cover art`} loading="eager" />
     <ul class="tags">{data.tech.map((t) => <li data-tag={t}>{t}</li>)}</ul>
     <Content />
     <p>Released in {data.date.getUTCFullYear()} on {data.platforms.join(', ')}.</p>
     <p class="actions">{data.links.map((l) => <a class="button" href={l.url}>{l.label}</a>)}</p>
     <div class="gallery">
-      {data.gallery.map((g, i) => <Image class="shot" src={g} alt={`${data.title} screenshot ${i + 2}`} widths={[480, 900]} sizes="(max-width: 700px) 92vw, 440px" />)}
+      {data.gallery.map((g, i) => <Image class="shot" src={g} alt={`${data.title} screenshot ${i + 1}`} widths={[480, 900]} sizes="(max-width: 700px) 92vw, 440px" />)}
     </div>
     <p><a href="/portfolios">Back to all projects</a></p>
   </article>
