@@ -13,7 +13,7 @@ platforms:
   - Xbox Series X|S
 image: ../../assets/images/portfolios/mini-tank-mayhem.jpg
 icon: ../../assets/images/portfolios/mini-tank-mayhem-icon.jpg
-summary: A roguelike deck-builder with tanks. I built card features and brought it to three stores.
+summary: A roguelike deck-building tower defense game. I built card features and published it on three stores.
 role: Senior Game Programmer at Algorocks
 gallery:
   - ../../assets/images/portfolios/mini-tank-mayhem-2.jpg
@@ -25,7 +25,7 @@ links:
     url: https://www.xbox.com/en-US/games/store/mini-tank-mayhem/9pnb2s3qb8bl
 ---
 
-A roguelike deck-building tower defense game where you command a mini-tank against waves of alien invaders.
+A roguelike deck-building tower defense game where you command a mini tank against waves of alien invaders.
 
 ## What I did
 

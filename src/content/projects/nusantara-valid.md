@@ -15,4 +15,4 @@ links:
     url: https://github.com/agraris/nusantara-valid/releases
 ---
 
-Nusantara Valid is a data validator to validate any Indonesian specific civil data such as nik, nip, and many more. This is my first open-source library.
+A library that validates Indonesian civil data, such as national ID (NIK) and civil servant (NIP) numbers. It was my first open-source library.

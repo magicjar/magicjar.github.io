@@ -13,6 +13,6 @@ icon: ../../assets/images/portfolios/animal-drifter-icon.png
 links: []
 ---
 
-Hurry up! Your kids are hungry and you have to find food before times run out.
+Your kids are hungry, and you have to find food before time runs out.
 
-Try to slide when you turn to get drift points, but don't be cocky because if you hit the wall too hard, you will either lose your drift points or even died. You can use your skill to help you complete the level.
+Slide through turns to earn drift points, but be careful: hitting a wall too hard costs you points or ends the run. Skills help you finish each level.

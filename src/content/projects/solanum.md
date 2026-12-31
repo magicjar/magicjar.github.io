@@ -16,4 +16,4 @@ links:
     url: https://github.com/magicjar/solanum/releases
 ---
 
-Solanum lets you build any kind of website from a personal blog, travel, food, to portfolio website for showcasing your works.
+A WordPress theme for personal blogs, travel and food sites, and portfolios.

@@ -13,4 +13,4 @@ icon: ../../assets/images/portfolios/storming-area-15-icon.png
 links: []
 ---
 
-Play as an alien who want to rescue their friends from humans. They are locked up in the most secure facility on the earth, the Area 15. It is well known as the center of extraterrestrials research and weapon experiments on earth.
+Play as an alien rescuing friends from Area 15, the most secure facility on Earth and a centre for extraterrestrial research and weapons experiments.

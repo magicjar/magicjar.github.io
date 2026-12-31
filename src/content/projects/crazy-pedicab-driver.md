@@ -13,4 +13,4 @@ icon: ../../assets/images/portfolios/crazy-pedicab-driver-icon.png
 links: []
 ---
 
-Pick your pedicab and drive it like crazy through the endless roads of traffic, earn cash, upgrade, customize, and collect all of the pedicab.
+Pick a pedicab and race it through endless traffic. Earn cash to upgrade, customise and collect them all.

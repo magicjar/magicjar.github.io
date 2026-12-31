@@ -12,4 +12,4 @@ icon: ../../assets/images/portfolios/maze-vr-icon.png
 links: []
 ---
 
-Find a way out and try not to get caught by the thing that wandering inside the maze.
+Find your way out of the maze without getting caught by the thing wandering inside it.

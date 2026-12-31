@@ -26,26 +26,26 @@ const shot = { widths: [480, 800, 1280], sizes: '(max-width: 768px) 92vw, 640px'
       </div>
       <div>
         <h1>Hi, I'm <strong>Fajar Setya Budi</strong></h1>
-        <p class="subtitle">a game developer</p>
-        <p>We love games. I know right? Who doesn't love games. But do you know how to make a game? Well, that's what I do, <strong>making games</strong>. <sub>Yeah, I bold it out.</sub></p>
-        <p>I started on my own, then joined Algorocks in 2022. There I was the first programmer on <strong>DADOO</strong>, an online multiplayer game that won Google Play's Best Made in Indonesia in 2024. After that, I helped bring <strong>Mini Tank Mayhem</strong> to Steam and Xbox.</p>
-        <p>Why Unity and no Unreal? Well, Unity is (was) light and easy to work with, and the most important is the o-mighty C#, a programming language on steroid.</p>
-        <p>You may visit <a class="pill" href="/resume">MY RESUME</a> or <a class="pill" href="/portfolios">MY PORTFOLIO</a> pages, play around with that <button class="pill" popovertarget="menu">rounded menu button</button>, or just scroll down.</p>
+        <p class="subtitle">a Unity game developer</p>
+        <p>I make games with Unity and C#. I started on my own with small games, then joined Algorocks in 2022.</p>
+        <p>There I was the first programmer on <strong>DADOO</strong>, an online multiplayer game that won Best Made in Indonesia in Google Play's Best of 2024. I also worked on <strong>Mini Tank Mayhem</strong>, a deck-building tower defense game on Steam, the Microsoft Store and Xbox.</p>
+        <p>Why Unity? Mostly because of C#. I like it enough to use it outside of games too.</p>
+        <p><a class="pill" href="/resume">My resume</a> <a class="pill" href="/portfolios">My projects</a></p>
       </div>
     </div>
   </div>
 
   <div class="wrap home">
     <section>
-      <h2 class="page-title">What I've been making</h2>
+      <h2 class="page-title">Recent work</h2>
       <div class="showcase">
         <article>
           <Image src={dadoo.image!} alt="DADOO screenshot" {...shot} />
           <div>
             <h3><strong>DADOO</strong> - {dadoo.kind}</h3>
             <p class="award">{dadoo.award}</p>
-            <p>Snakes and ladders, but you can ruin your friends with cards. I designed the systems behind it: the online matches, the cards, and getting you back into the match when your internet dies.</p>
-            <p>That last one was the hardest part.</p>
+            <p>Online snakes and ladders, with skill cards for ruining your friends' plans.</p>
+            <p>I designed the systems behind it, including the online matches and the skill cards. The hardest part was reconnecting dropped players and getting them back in sync with the match.</p>
             <p class="actions"><a class="button" href="/portfolios/dadoo">What I did</a></p>
           </div>
         </article>
@@ -53,8 +53,8 @@ const shot = { widths: [480, 800, 1280], sizes: '(max-width: 768px) 92vw, 640px'
           <Image src={tank.image!} alt="Mini Tank Mayhem screenshot" {...shot} />
           <div>
             <h3><strong>Mini Tank Mayhem</strong> - {tank.kind}</h3>
-            <p>Build a deck, then blow up aliens with it. The team made the core. I made card effects, UI and cloud saves, then got the game onto Steam, the Microsoft Store and Xbox.</p>
-            <p>I also set up most of the build automation, so releasing it hurts less.</p>
+            <p>A roguelike where you build a deck and defend against waves of alien invaders.</p>
+            <p>I built card effects, UI and cloud saves on top of the team's core system, then published the game on all three stores. I also automated the Steam builds and uploads.</p>
             <p class="actions"><a class="button" href="/portfolios/mini-tank-mayhem">What I did</a></p>
           </div>
         </article>
@@ -62,8 +62,8 @@ const shot = { widths: [480, 800, 1280], sizes: '(max-width: 768px) 92vw, 640px'
     </section>
 
     <section class="center">
-      <h2 class="page-title">The ones I made alone</h2>
-      <p>From before Algorocks. A new one is in progress, on and off.</p>
+      <h2 class="page-title">Solo games</h2>
+      <p>Games I made on my own. I'm working on a new one in my spare time.</p>
       <ul class="solo">
         {solo.map(({ data }) => (
           <li><Image src={data.icon!} alt="" width={240} height={240} />{data.title}<br /><span class="small">{data.date.getUTCFullYear()}</span></li>
@@ -73,13 +73,13 @@ const shot = { widths: [480, 800, 1280], sizes: '(max-width: 768px) 92vw, 640px'
     </section>
 
     <section class="center narrow">
-      <h2 class="page-title">Not only games</h2>
-      <p>That o-mighty C# works outside Unity too. I built two web applications on my own with .NET and ABP Framework, and I share some tools as open source, like <a href="https://github.com/magicjar/abp-localization-sync">ABP Localization Sync</a> and <a href="https://github.com/agraris/nusantara-valid">Nusantara Valid</a>.</p>
+      <h2 class="page-title">Beyond games</h2>
+      <p>I also build for the web with C#. I designed and built two web applications on my own with .NET and ABP Framework, and I publish open-source tools such as <a href="https://github.com/magicjar/abp-localization-sync">ABP Localization Sync</a> and <a href="https://github.com/agraris/nusantara-valid">Nusantara Valid</a>.</p>
     </section>
 
     <section class="center narrow">
-      <h2 class="page-title">Have something in mind?</h2>
-      <p>I'm looking for Unity and .NET work. I'm in Indonesia, and I work remotely.</p>
+      <h2 class="page-title">Get in touch</h2>
+      <p>I'm open to Unity and .NET roles. I'm based in Indonesia and available for remote work.</p>
       <p><a class="button" href={contact.href}>{contact.action}</a></p>
     </section>
   </div>

@@ -14,4 +14,4 @@ links:
     url: https://github.com/magicjar/portend
 ---
 
-A simple portfolio dashboard build with Laravel and Vue JS.
+A simple portfolio dashboard built with Laravel and Vue.

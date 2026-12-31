@@ -13,4 +13,4 @@ icon: ../../assets/images/portfolios/underdwellers-icon.png
 links: []
 ---
 
-A young boy named Malik hears a strange noise he never heard before. As he tries to find what causes the noise, he has to pass the obstacles and fight creatures from the sewer.
+A boy named Malik hears a strange noise. To find out what is causing it, he has to get past obstacles and fight creatures from the sewer.

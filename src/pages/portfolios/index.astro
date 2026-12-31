@@ -20,7 +20,7 @@ const projects = await Promise.all(
 <Base title="Projects" description="Games, web projects and tools by Fajar Setya Budi.">
   <div class="wrap">
     <h1 class="page-title">Projects</h1>
-    <p>Here are my selected works. From games, web, to a tool to help my projects going.</p>
+    <p>Games, web projects and tools I've worked on.</p>
     <div class="showcase">
       {projects.map(({ id, data, flip, Content }) => (
         <article class:list={{ 'no-image': !data.image, flip }}>

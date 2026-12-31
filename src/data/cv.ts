@@ -28,8 +28,8 @@ export const experience = [
         points: [
           'Started as the only programmer and designed the underlying systems.',
           'Built real-time matches with Photon PUN 2 and the online backend with PlayFab.',
-          'Reconnected dropped players and brought their position and match state back in sync.',
-          'Created an extensible skill card system that designers can tune in the Unity Inspector.',
+          'Built reconnection that brings dropped players back in sync with the match.',
+          'Created an extensible skill card system, so designers can make card variations in the Unity Inspector.',
         ],
       },
       {
@@ -98,10 +98,10 @@ export const certificates = [
 
 export const interests = [
   { name: 'Open Source', icon: 'open-source' },
-  { name: 'Startup', icon: 'startup' },
+  { name: 'Startups', icon: 'startup' },
   { name: 'Business', icon: 'data' },
   { name: 'Gaming', icon: 'game-controller' },
-  { name: 'Movie', icon: 'popcorn' },
+  { name: 'Movies', icon: 'popcorn' },
   { name: 'Science Fiction', icon: 'space-ship' },
   { name: 'Blogging', icon: 'bloging' },
   { name: 'Coffee', icon: 'coffee' },

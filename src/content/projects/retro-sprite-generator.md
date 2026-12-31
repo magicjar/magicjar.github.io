@@ -14,4 +14,4 @@ links:
     url: https://github.com/magicjar/retro-sprite-generator/archive/master.zip
 ---
 
-Retro Sprite Generator is a script for generating sprite sheet from Frame Animation in Photoshop. It automaticaly transform all frame into one sprite sheet file and save it as PNG.
+A Photoshop script that turns a frame animation into a single sprite sheet and saves it as a PNG.

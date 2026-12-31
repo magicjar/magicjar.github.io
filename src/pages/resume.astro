@@ -42,12 +42,12 @@ const bare = (u: string) => u.replace('https://', '');
     </aside>
     <div>
       <section class="card">
-        <h1 class="no-print">Hello, I'm Fajar!</h1>
+        <h1 class="no-print">About me</h1>
         <p>{profile.intro}</p>
         <p class="no-print">{profile.location}.</p>
       </section>
       <section class="card">
-        <h2><img class="print-only" src="/icons/briefcase.svg" alt="" width="20" height="20" />Experiences</h2>
+        <h2><img class="print-only" src="/icons/briefcase.svg" alt="" width="20" height="20" />Experience</h2>
         {experience.map((job) => (
           <div class="job">
             <p class="years">{job.period}</p>
@@ -80,7 +80,7 @@ const bare = (u: string) => u.replace('https://', '');
         <dl>{certificates.map((c) => <div><dt>{c.year}</dt><dd><a href={c.url}>{c.title}</a> by {c.issuer}</dd></div>)}</dl>
       </section>
       <section class="card print-only">
-        <h2><img class="print-only" src="/icons/binders.svg" alt="" width="20" height="20" />Portfolios</h2>
+        <h2><img class="print-only" src="/icons/binders.svg" alt="" width="20" height="20" />Selected games</h2>
         <ul class="paper-games">
           {portfolio.map((p) => (
             <li><Image src={p.icon!} alt="" width={160} height={160} loading="eager" />{p.title}<br /><small>{p.date.getUTCFullYear()}</small></li>

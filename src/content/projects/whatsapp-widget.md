@@ -15,4 +15,4 @@ links:
     url: https://github.com/magicjar/whatsapp-widget/releases
 ---
 
-A simple WhatsApp chat widget.
+A simple WhatsApp chat widget for websites.

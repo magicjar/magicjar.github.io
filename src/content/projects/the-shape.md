@@ -13,6 +13,6 @@ icon: ../../assets/images/portfolios/the-shape-icon.png
 links: []
 ---
 
-Use your brain to match your shape with hole shape on the wall before you hit it. Upgrade your "Power Up" to help you in this fun and brain sharpening game. 
+Match your shape to the hole in the wall before you hit it, and upgrade your power-ups along the way.
 
-Bored with "Casual Mode"?. You can also play this game in "Survival Mode" that will challenge you to become the longest survival runner.
+Survival Mode challenges you to last as long as you can.

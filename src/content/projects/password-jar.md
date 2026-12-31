@@ -12,4 +12,4 @@ links:
     url: https://github.com/magicjar/password-jar
 ---
 
-A client-side password generator. Easily generate strong and save, easy to remember, and PIN password to secure your online account.
+A password generator that runs entirely in the browser. It creates strong passwords, easy-to-remember passwords and PINs.

@@ -20,7 +20,7 @@ Kalau kalian baca ini berarti pertanyaan saya diatas sangat relevan.
 Kali ini saya akan membahas cara menyambungkan / mengonekkan Unity *Profiler* dengan NOX dan MEMU. Hal ini saya bahas karena saya juga mengalami kesusahan saat ingin *testing* game saya di *emulator* tersebut karena belum tahu caranya.
 
 ## Apa itu Unity *Profiler*?
-Sebelum kita bahas lebh lanjut, apa sih *Unity Profiler* itu? *Unity Profiler* adalah alat yang digunakan untuk mengetahui seberapa besar penggunaan *resource hardware device* pada game atau aplikasi yang kita buat di Unity. Karena kegunaan itulah, kita dapat mengetahui komponen-komponen mana yang memakan *resource* banyak sehingga kita dapat mengoptimalkannya. Hal ini sangat penting apa lagi jika target pengguna kalian kelas *low-end* yang mempunyai spesifikasi *hardware* rendah agar tidak *lag* saat memainkan game kalian. *Unity Profiler* umumnya dapat dihubungkan dengan semua perangkat yang bersistem operasi Android dan mendukung perintah *adb*. Kalian dapat menyambungkannya dengan gawai kalian dan juga bisa dengan *emulator* Android.
+Sebelum kita bahas lebih lanjut, apa sih *Unity Profiler* itu? *Unity Profiler* adalah alat yang digunakan untuk mengetahui seberapa besar penggunaan *resource hardware device* pada game atau aplikasi yang kita buat di Unity. Karena kegunaan itulah, kita dapat mengetahui komponen-komponen mana yang memakan *resource* banyak sehingga kita dapat mengoptimalkannya. Hal ini sangat penting apa lagi jika target pengguna kalian kelas *low-end* yang mempunyai spesifikasi *hardware* rendah agar tidak *lag* saat memainkan game kalian. *Unity Profiler* umumnya dapat dihubungkan dengan semua perangkat yang bersistem operasi Android dan mendukung perintah *adb*. Kalian dapat menyambungkannya dengan gawai kalian dan juga bisa dengan *emulator* Android.
 
 ## Langkah Menghubungkan Unity Profiler dengan Emulator Android
 Sebagai catatan saya menggunakan Unity3D 2019.4.16f1, NOX 6.6.1.3, dan MEMU 7.3.0.
@@ -116,8 +116,6 @@ Untuk cara kedua ini terdapat sedikit perbedaan antara *emulator* NOX dengan MEM
 
 ## Kesimpulan
 Begitulah tadi cara-cara menghubungkan Unity *Profiler* dengan *emulator* Android. Tinggal pilih cara mana yang cocok dengan kalian, kalau saya sih cara 1, karena tinggal klik *Build And Run* semua selesai. Sebenarnya cara ini juga dapat digunakan untuk *emulator* selain NOX dan MEMU seperti Bluestack dan Genymotion, kalian tinggal cari *port*-nya saja karena tiap *emulator* mempunyai port yang berbeda. Nah setelah ini, tugas kalian adalah mengoptimasi aplikasi yang sudah kalian buat. Selamat bereksperimen.
-
-Jika punya pertanyaan atau mungkin ada yang masih belum berhasil, tulis saja dikolom komentar dibawah.
 
 Kalau artikel ini bermanfaat, bisalah ya bantu share. Terima kasih.
 

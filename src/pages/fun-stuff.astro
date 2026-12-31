@@ -8,13 +8,13 @@ const items = await Promise.all(
 );
 ---
 
-<Base title="Fun Stuff" description="Books, movies and games, reviewed in Indonesian.">
+<Base title="Fun Stuff" description="Books and games, reviewed in Indonesian.">
   <div class="wrap fun">
     <h1 class="page-title">Fun Stuff</h1>
-    <p>All the books I have read, all the movies I have watched, and all the games I have played outside game development will be shared in here! Not all, most of it!</p>
+    <p>Books I've read and games I've played, with short reviews in Indonesian.</p>
     <fieldset>
       <legend>Filter:</legend>
-      <label><input type="radio" name="show" value="all" checked />Show All</label>
+      <label><input type="radio" name="show" value="all" checked />All</label>
       <label><input type="radio" name="show" value="book" />Books</label>
       <label><input type="radio" name="show" value="game" />Games</label>
     </fieldset>
@@ -27,7 +27,7 @@ const items = await Promise.all(
             <h2>{data.title}</h2>
             <p class="small">{data.creator}, {data.released.getUTCFullYear()}</p>
             <p class="stars"><span aria-hidden="true">{'★'.repeat(data.rating)}{'☆'.repeat(10 - data.rating)}</span> {data.rating}/10</p>
-            <details><summary>Read it</summary><div lang="id"><Content /></div></details>
+            <details><summary>Read review</summary><div lang="id"><Content /></div></details>
           </div>
         </article>
       ))}

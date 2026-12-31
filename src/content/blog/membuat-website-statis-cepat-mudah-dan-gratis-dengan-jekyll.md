@@ -115,7 +115,7 @@ Jekyll akan langsung otomatis membuild setiap kali kamu menyimpan file yang kamu
 
 ### Menambah gambar dan tautan
 
-Untuk menambah gambar atau media lainnya, kamu harus membuat folder bari di projek root dengan nama `assets`. Tempatkan semua gambar dan media lainnya didalam folder ini agar dapat ditautkan didalam postingan.
+Untuk menambah gambar atau media lainnya, kamu harus membuat folder baru di projek root dengan nama `assets`. Tempatkan semua gambar dan media lainnya didalam folder ini agar dapat ditautkan didalam postingan.
 
 Untuk menambah gambar:
 
@@ -149,7 +149,7 @@ Tema Jekyll dapat dicari di beberapa galeri tema seperti:
 * [jekyllthemes.io](http://jekyllthemes.io)
 * [jekyll-themes.com](http://jekyll-themes.com)
 
-Misanya kamu ingin mengubah tema Jekyll dengan tema [Architect](https://github.com/pages-themes/architect)
+Misalnya kamu ingin mengubah tema Jekyll dengan tema [Architect](https://github.com/pages-themes/architect)
 
 1. Ubah nama tema didalam `_config.yml` dengan `jekyll-theme-architect`.
 
@@ -186,7 +186,7 @@ Misanya kamu ingin mengubah tema Jekyll dengan tema [Architect](https://github.c
 
 >Jekyll dapat dideploy di `GitHub User Page` dan `GitHub Project Page`. Untuk *GitHub User Page* mengunakan branch / cabang `master` sedangkan *GitHub Project Page* menggunakan branch / cabang `gh-pages`.
 
-**Catatan:** Tutorial ini untuk *deploying* Jekyll ke GitHub User Page. Untuk GitHub Project Page akan saya tambahkan berkala.
+**Catatan:** Tutorial ini untuk *deploying* Jekyll ke GitHub User Page.
 
 ### GitHub User Page
 
@@ -230,9 +230,6 @@ Untuk mendeploy website yang baru saja dibuat ke GitHub Pages, kamu membutuhkan 
     ```
 
 GitHub Pages akan secara otomatis mem-build situsmu. Kunjungi `username.github.io` untuk melihat situsmu yang sudah mengudara.
-
-### GitHub Project Page
-Tunggu updatenya.
 
 ## Kesimpulan
 
