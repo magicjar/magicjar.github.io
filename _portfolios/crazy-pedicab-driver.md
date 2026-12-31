@@ -9,10 +9,5 @@ tags: csharp
 
 icon_image: /assets/images/portfolios/crazy-pedicab-driver-icon.png
 featured_image: /assets/images/portfolios/crazy-pedicab-driver.jpg
-
-links:
-  - title: Get it on Google Play
-    icon: 
-    link: https://play.google.com/store/apps/details?id=com.agraris.crazypedicab
 ---
 Pick your pedicab and drive it like crazy through the endless roads of traffic, earn cash, upgrade, customize, and collect all of the pedicab.

@@ -9,11 +9,6 @@ tags: csharp
 
 icon_image: /assets/images/portfolios/animal-drifter-icon.png
 featured_image: /assets/images/portfolios/animal-drifter.png
-
-links:
-  - title: Get it on Google Play
-    icon: 
-    link: https://play.google.com/store/apps/details?id=com.agraris.animaldrifter
 ---
 Hurry up! Your kids are hungry and you have to find food before times run out.
 
