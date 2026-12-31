@@ -63,6 +63,7 @@ skills:
       skill:
       - name: C#
         stats: 80
+      - name: ABP Framework
       - name: ASP.NET
         stats: 70
       - name: HTML
@@ -112,9 +113,12 @@ experience:
     - name: Build and release automation
       job_description: >-
         Automated most builds and store uploads, plus tester notifications, for DADOO and Mini Tank Mayhem, first with GameCI and later on a self-hosted GitHub runner.
-  - job: Solo Game Developer
+  - job: Independent Game and Web Developer
     active: 2017 - Present
     company:
+    - name: Independent web projects
+      job_description: >-
+        Designed and built two web applications on my own using C#, .NET and ABP Framework.
     - name: Crazy Pedicab Driver
       job_description: >-
         Pick your pedicab and drive it like crazy through the endless roads of traffic, earn cash, upgrade, customize, and collect all of the pedicab.
