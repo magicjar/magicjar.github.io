@@ -31,7 +31,7 @@ An online multiplayer snakes and ladders party game with skill cards, traps and 
 
 ## What I did
 
-- Started as the project's only programmer and designed its underlying systems. Another programmer joined later.
+- Started as the project's only programmer and designed its underlying systems.
 - Built real-time matches with Photon PUN 2, and used PlayFab for the online backend.
 - Solved the hardest problem in the game: reconnecting dropped players and bringing their position and match state back in sync.
 - Designed the skill cards around shared abstractions. Programmers add a new effect by extending a class, and designers make variations by changing values in the Unity Inspector.
