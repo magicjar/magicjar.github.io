@@ -6,10 +6,6 @@ export default defineConfig({
   // Writes /blog/x.html, so URLs from the old site keep working without a trailing slash.
   trailingSlash: 'never',
   build: { format: 'file' },
-  redirects: {
-    '/portfolios': '/projects',
-    '/resume': '/cv',
-    '/resume-printable': '/cv',
-  },
+  redirects: { '/resume-printable': '/resume' },
   integrations: [sitemap()],
 });

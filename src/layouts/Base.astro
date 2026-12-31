@@ -1,8 +1,8 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/instrument-sans';
 import '../styles/global.css';
+import Nav from '../components/Nav.astro';
 import { profile } from '../data/cv';
+import { quotes } from '../data/quotes';
 
 interface Props {
   title?: string;
@@ -12,18 +12,13 @@ interface Props {
 }
 const {
   title,
-  description = 'Fajar Setya Budi is a Unity game programmer in Indonesia who builds multiplayer games and ships them to mobile, PC and Xbox.',
+  description = 'Fajar Setya Budi is a game developer from Indonesia who makes games with Unity and C#.',
   image,
   lang = 'en',
 } = Astro.props;
-const pageTitle = title ? `${title} | ${profile.name}` : `${profile.name}, ${profile.title}`;
+const pageTitle = `${title ?? `Hi, I'm ${profile.name}`} | magicjar`;
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
 const canonical = new URL(path, Astro.site);
-const nav = [
-  ['/projects', 'Projects'],
-  ['/cv', 'CV'],
-  ['/blog', 'Blog'],
-];
 ---
 
 <!doctype html>
@@ -33,10 +28,9 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="light dark" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={`${profile.name}'s blog`} href="/feed.xml" />
+    <link rel="alternate" type="application/rss+xml" title="magicjar" href="/feed.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -44,27 +38,36 @@ const nav = [
     <meta property="og:url" content={canonical} />
     {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <script is:inline>
+      // Runs before the page paints, so dark mode doesn't flash white.
+      document.documentElement.dataset.theme =
+        localStorage.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header wrap" lang="en">
-      <a class="brand" href="/">{profile.name}</a>
-      <nav aria-label="Main">
-        {nav.map(([href, label]) => (
-          <a href={href} aria-current={path === href || path.startsWith(`${href}/`) ? 'page' : undefined}>{label}</a>
-        ))}
-      </nav>
-    </header>
-    <main id="main"><slot /></main>
-    <footer class="site-footer wrap" lang="en">
-      <p>© {new Date().getFullYear()} {profile.name}</p>
-      <ul>
-        {profile.email && <li><a href={`mailto:${profile.email}`}>Email</a></li>}
-        <li><a href={profile.github}>GitHub</a></li>
-        <li><a href={profile.linkedin}>LinkedIn</a></li>
-        <li><a href="/fun-stuff">Reviews</a></li>
-        <li><a href="/feed.xml">RSS</a></li>
-      </ul>
+    <slot name="hero"><Nav /></slot>
+    <main><slot /></main>
+    <footer class="site-footer no-print" lang="en">
+      <blockquote id="quote">
+        <p>{quotes[2].text}</p>
+        <cite>{quotes[2].from}</cite>
+      </blockquote>
+      <p>
+        Powered by <a href="https://astro.build">Astro</a> | Theme by <a href={profile.github}>@magicjar</a><br />
+        &copy; {new Date().getFullYear()} | FJRSTY.
+      </p>
     </footer>
+    <script>
+      import { quotes } from '../data/quotes';
+      const toggle = document.querySelector<HTMLInputElement>('#dark-mode')!;
+      const root = document.documentElement;
+      toggle.checked = root.dataset.theme === 'dark';
+      toggle.addEventListener('change', () => {
+        localStorage.theme = root.dataset.theme = toggle.checked ? 'dark' : 'light';
+      });
+      const quote = quotes[Math.floor(Math.random() * quotes.length)];
+      document.querySelector('#quote p')!.textContent = quote.text;
+      document.querySelector('#quote cite')!.textContent = quote.from;
+    </script>
   </body>
 </html>

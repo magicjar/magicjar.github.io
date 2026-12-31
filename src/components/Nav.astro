@@ -1,0 +1,26 @@
+---
+const { pathname } = Astro.url;
+const path = pathname.replace(/\.html$/, '').replace(/^\/index$/, '/');
+const items = [
+  ['/', 'Home'],
+  ['/portfolios', 'Projects'],
+  ['/resume', 'Curriculum Vitae'],
+  null,
+  ['/blog', 'Blog'],
+  ['/fun-stuff', 'Fun Stuff'],
+  null,
+];
+---
+
+<header class="navbar wrap no-print" lang="en">
+  <a class="brand" href="/">magicjar</a>
+  <button class="menu-button" popovertarget="menu" aria-label="Menu">
+    <svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h22M4 15h22M4 23h22" /></svg>
+  </button>
+  <nav id="menu" popover aria-label="Main">
+    {items.map((item) => item
+      ? <a href={item[0]} aria-current={path === item[0] ? 'page' : undefined}>{item[1]}</a>
+      : <hr />)}
+    <label class="switch">Dark Mode <input type="checkbox" role="switch" id="dark-mode" /></label>
+  </nav>
+</header>

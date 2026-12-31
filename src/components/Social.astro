@@ -1,0 +1,14 @@
+---
+import { profile } from '../data/cv';
+const links = [
+  { name: 'GitHub', icon: 'github', url: profile.github },
+  { name: 'LinkedIn', icon: 'linkedin', url: profile.linkedin },
+  ...(profile.email ? [{ name: 'Email', icon: 'email', url: `mailto:${profile.email}` }] : []),
+];
+---
+
+<ul class="social">
+  {links.map((l) => (
+    <li><a href={l.url} title={l.name}><img src={`/icons/${l.icon}.svg`} alt={l.name} width="32" height="32" /></a></li>
+  ))}
+</ul>

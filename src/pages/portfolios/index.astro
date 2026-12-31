@@ -1,45 +1,44 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Feature from '../../components/Feature.astro';
 import { newestFirst } from '../../lib';
-const all = newestFirst(await getCollection('projects'));
-const by = (g: string) => all.filter((p) => p.data.group === g);
+// Algorocks games lead, then everything else, newest first.
+const sorted = newestFirst(await getCollection('projects')).sort(
+  (a, b) => Number(b.data.group === 'studio') - Number(a.data.group === 'studio'),
+);
+const withImage = sorted.filter((p) => p.data.image).map((p) => p.id);
+const projects = await Promise.all(
+  sorted.map(async (p) => ({
+    ...p,
+    flip: withImage.indexOf(p.id) % 2 === 1,
+    Content: (await render(p)).Content,
+  })),
+);
 ---
 
-<Base title="Projects" description="Games, web projects and open-source tools by Fajar Setya Budi.">
-  <div class="wrap page">
-    <h1>Projects</h1>
-    <section>
-      <h2>Games at Algorocks</h2>
-      <div class="features">{by('studio').map((p) => <Feature project={p} />)}</div>
-    </section>
-    <section>
-      <h2>My own games</h2>
-      <ul class="tiles">
-        {by('solo').map((p) => (
-          <li>
-            <a href={`/projects/${p.id}`}>
-              <Image src={p.data.icon!} alt="" width={300} height={300} />
-              <strong>{p.data.title}</strong>
-            </a>
-            <span class="meta">{p.data.kind}, {p.data.date.getUTCFullYear()}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
-    <section>
-      <h2>Web and open source</h2>
-      <ul class="rows">
-        {by('tools').map((p) => (
-          <li>
-            <a href={`/projects/${p.id}`}>{p.data.title}</a>
-            <span>{p.data.kind}</span>
-            <span class="meta">{p.data.tech.join(', ')}</span>
-          </li>
-        ))}
-      </ul>
-    </section>
+<Base title="Projects" description="Games, web projects and tools by Fajar Setya Budi.">
+  <div class="wrap">
+    <h1 class="page-title">Projects</h1>
+    <p>Here are my selected works. From games, web, to a tool to help my projects going.</p>
+    <div class="showcase">
+      {projects.map(({ id, data, flip, Content }) => (
+        <article class:list={{ 'no-image': !data.image, flip }}>
+          {data.image && (data.image.format === 'gif'
+            ? <img src={data.image.src} width={data.image.width} height={data.image.height} alt={`${data.title} preview`} loading="lazy" />
+            : <Image src={data.image} alt={`${data.title} screenshot`} widths={[480, 800, 1280]} sizes="(max-width: 900px) 92vw, 640px" />)}
+          <div>
+            <h2><strong>{data.title}</strong> - {data.kind}</h2>
+            <ul class="tags">{data.tech.map((t) => <li data-tag={t}>{t}</li>)}</ul>
+            {data.award && <p class="award">{data.award}</p>}
+            {data.role ? <p>{data.summary}</p> : <Content />}
+            <p class="actions">
+              {data.role && <a class="button" href={`/portfolios/${id}`}>What I did</a>}
+              {data.links.map((l) => <a class="button" href={l.url}>{l.label}</a>)}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
 </Base>

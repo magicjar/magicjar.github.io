@@ -3,43 +3,27 @@ import { getCollection, render } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 export async function getStaticPaths() {
-  return (await getCollection('projects')).map((project) => ({ params: { id: project.id }, props: { project } }));
+  // Only the studio games have enough to say for a page of their own.
+  const projects = await getCollection('projects', (p) => Boolean(p.data.role));
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
 }
-const { project } = Astro.props;
-const { data } = project;
-const { Content } = await render(project);
-const animated = data.image?.format === 'gif';
-const og = data.image && !animated ? (await getImage({ src: data.image, width: 1200, format: 'jpg' })).src : undefined;
-const retired = data.group === 'solo' && data.platforms.includes('Android');
+const { data } = Astro.props.project;
+const { Content } = await render(Astro.props.project);
+const og = await getImage({ src: data.image!, width: 1200, format: 'jpg' });
 ---
 
-<Base title={data.title} description={data.summary ?? `${data.title}: ${data.kind} by Fajar Setya Budi.`} image={og}>
-  <article class="wrap page">
-    <p class="meta"><a href="/projects">All projects</a></p>
-    <h1>{data.title}</h1>
-    <p class="lead">{data.summary ?? data.kind}</p>
-    {data.image && (animated
-      ? <img class="cover" src={data.image.src} width={data.image.width} height={data.image.height} alt={`${data.title} preview`} />
-      : <Image class="cover" src={data.image} alt={`${data.title} screenshot`} widths={[480, 900, 1280]} sizes="(max-width: 1100px) 92vw, 1088px" loading="eager" />
-    )}
-    <div class="case">
-      <div class="prose"><Content /></div>
-      <aside>
-        <dl class="facts">
-          {data.role && <><dt>Role</dt><dd>{data.role}</dd></>}
-          {data.award && <><dt>Award</dt><dd class="award">{data.award}</dd></>}
-          <dt>Built with</dt><dd>{data.tech.join(', ')}</dd>
-          {data.platforms.length > 0 && <><dt>Platforms</dt><dd>{data.platforms.join(', ')}</dd></>}
-          <dt>{data.group === 'tools' ? 'Year' : 'Released'}</dt><dd>{data.date.getUTCFullYear()}</dd>
-        </dl>
-        {retired && <p class="meta">No longer available on Google Play.</p>}
-        <ul class="plain links">{data.links.map((l) => <li><a class="button quiet" href={l.url}>{l.label}</a></li>)}</ul>
-      </aside>
+<Base title={data.title} description={data.summary} image={og.src}>
+  <article class="wrap case">
+    <h1 class="page-title"><strong>{data.title}</strong></h1>
+    <p class="center">{data.role}</p>
+    <Image class="shot" src={data.image!} alt={`${data.title} screenshot`} widths={[480, 900, 1280]} sizes="(max-width: 960px) 92vw, 900px" loading="eager" />
+    <ul class="tags">{data.tech.map((t) => <li data-tag={t}>{t}</li>)}</ul>
+    <Content />
+    <p>Released in {data.date.getUTCFullYear()} on {data.platforms.join(', ')}.</p>
+    <p class="actions">{data.links.map((l) => <a class="button" href={l.url}>{l.label}</a>)}</p>
+    <div class="gallery">
+      {data.gallery.map((g, i) => <Image class="shot" src={g} alt={`${data.title} screenshot ${i + 2}`} widths={[480, 900]} sizes="(max-width: 700px) 92vw, 440px" />)}
     </div>
-    {data.gallery.length > 0 && (
-      <div class="gallery">
-        {data.gallery.map((g, i) => <Image src={g} alt={`${data.title} screenshot ${i + 2}`} widths={[480, 800, 1280]} sizes="(max-width: 700px) 92vw, 530px" />)}
-      </div>
-    )}
+    <p><a href="/portfolios">Back to all projects</a></p>
   </article>
 </Base>
