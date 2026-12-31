@@ -71,6 +71,15 @@ sub { font-size: 0.75em; }
 .pill { display: inline-block; padding: 0.15rem 0.85rem; border: 0; border-radius: 10rem; background: #006fb8; color: #fff; font-size: 0.8rem; font-weight: 700; line-height: 1.5; text-decoration: none; }
 .pill:hover { background: #fff; color: #5b46b8; }
 
+.home section { margin-top: 5rem; }
+.home .page-title { font-size: clamp(1.5rem, 4vw, 2rem); }
+.home .showcase { margin-top: 2rem; }
+.home .showcase article:last-child { margin-bottom: 0; }
+.home h3 { font-size: 1.5rem; }
+.narrow { max-width: 44rem; margin-inline: auto; }
+.solo { list-style: none; margin: 2rem 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.5rem; font-size: 0.875rem; }
+.solo img { width: 100%; border-radius: 10px; box-shadow: var(--shadow); margin-bottom: 0.75rem; }
+
 /* Projects and blog list */
 .showcase { margin-top: 3rem; }
 .showcase article { display: grid; grid-template-columns: 7fr 5fr; gap: 2rem; align-items: center; margin-bottom: 4.5rem; }
@@ -174,6 +183,7 @@ details { margin-bottom: 1rem; }
   .cv aside { position: static; }
 }
 @media (max-width: 40rem) {
+  .solo { grid-template-columns: repeat(3, 1fr); gap: 1.25rem 1rem; }
   .navbar { padding-block: 2rem; }
   #menu { top: 6.75rem; }
   .gallery, .card dl div { grid-template-columns: 1fr; }

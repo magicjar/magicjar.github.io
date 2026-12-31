@@ -1,11 +1,19 @@
 ---
+import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Social from '../components/Social.astro';
 import { contact } from '../data/cv';
+import { newestFirst } from '../lib';
 import fajar from '../assets/images/fajar-large.jpg';
-const og = await getImage({ src: fajar, width: 600, format: 'jpg' });
+
+const projects = newestFirst(await getCollection('projects'));
+const dadoo = projects.find((p) => p.id === 'dadoo')!.data;
+const tank = projects.find((p) => p.id === 'mini-tank-mayhem')!.data;
+const solo = projects.filter((p) => p.data.group === 'solo');
+const og = await getImage({ src: dadoo.image!, width: 1200, format: 'jpg' });
+const shot = { widths: [480, 800, 1280], sizes: '(max-width: 768px) 92vw, 640px' };
 ---
 
 <Base image={og.src}>
@@ -20,12 +28,59 @@ const og = await getImage({ src: fajar, width: 600, format: 'jpg' });
         <h1>Hi, I'm <strong>Fajar Setya Budi</strong></h1>
         <p class="subtitle">a game developer</p>
         <p>We love games. I know right? Who doesn't love games. But do you know how to make a game? Well, that's what I do, <strong>making games</strong>. <sub>Yeah, I bold it out.</sub></p>
-        <p>Awesome? Nope, it isn't awesome, it's my life.</p>
-        <p>I use Unity to make my games. Why no Unreal? Well, Unity is (was) light and easy to work with, and the most important is the o-mighty C#, a programming language on steroid.</p>
-        <p>The latest ones are <a class="pill" href="/portfolios/dadoo">DADOO</a>, Google Play's Best Made in Indonesia game of 2024, and <a class="pill" href="/portfolios/mini-tank-mayhem">Mini Tank Mayhem</a> on Steam and Xbox.</p>
-        <p>If you are interested in me, you may visit <a class="pill" href="/resume">MY RESUME</a> or <a class="pill" href="/portfolios">MY PORTFOLIO</a> pages. Or you can play around with that <button class="pill" popovertarget="menu">rounded menu button</button>. You will find something awesome in there.</p>
-        <p>I think that's enough. <a class="pill" href={contact.href}>Have something in mind?</a> I'm in Indonesia, and I work remotely.</p>
+        <p>I started on my own, then joined Algorocks in 2022. There I was the first programmer on <strong>DADOO</strong>, an online multiplayer game that won Google Play's Best Made in Indonesia in 2024. After that, I helped bring <strong>Mini Tank Mayhem</strong> to Steam and Xbox.</p>
+        <p>Why Unity and no Unreal? Well, Unity is (was) light and easy to work with, and the most important is the o-mighty C#, a programming language on steroid.</p>
+        <p>You may visit <a class="pill" href="/resume">MY RESUME</a> or <a class="pill" href="/portfolios">MY PORTFOLIO</a> pages, play around with that <button class="pill" popovertarget="menu">rounded menu button</button>, or just scroll down.</p>
       </div>
     </div>
+  </div>
+
+  <div class="wrap home">
+    <section>
+      <h2 class="page-title">What I've been making</h2>
+      <div class="showcase">
+        <article>
+          <Image src={dadoo.image!} alt="DADOO screenshot" {...shot} />
+          <div>
+            <h3><strong>DADOO</strong> - {dadoo.kind}</h3>
+            <p class="award">{dadoo.award}</p>
+            <p>Snakes and ladders, but you can ruin your friends with cards. I designed the systems behind it: the online matches, the cards, and getting you back into the match when your internet dies.</p>
+            <p>That last one was the hardest part.</p>
+            <p class="actions"><a class="button" href="/portfolios/dadoo">What I did</a></p>
+          </div>
+        </article>
+        <article class="flip">
+          <Image src={tank.image!} alt="Mini Tank Mayhem screenshot" {...shot} />
+          <div>
+            <h3><strong>Mini Tank Mayhem</strong> - {tank.kind}</h3>
+            <p>Build a deck, then blow up aliens with it. The team made the core. I made card effects, UI and cloud saves, then got the game onto Steam, the Microsoft Store and Xbox.</p>
+            <p>I also set up most of the build automation, so releasing it hurts less.</p>
+            <p class="actions"><a class="button" href="/portfolios/mini-tank-mayhem">What I did</a></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="center">
+      <h2 class="page-title">The ones I made alone</h2>
+      <p>From before Algorocks. A new one is in progress, on and off.</p>
+      <ul class="solo">
+        {solo.map(({ data }) => (
+          <li><Image src={data.icon!} alt="" width={240} height={240} />{data.title}<br /><span class="small">{data.date.getUTCFullYear()}</span></li>
+        ))}
+      </ul>
+      <p><a class="button" href="/portfolios">See all projects</a></p>
+    </section>
+
+    <section class="center narrow">
+      <h2 class="page-title">Not only games</h2>
+      <p>That o-mighty C# works outside Unity too. I built two web applications on my own with .NET and ABP Framework, and I share some tools as open source, like <a href="https://github.com/magicjar/abp-localization-sync">ABP Localization Sync</a> and <a href="https://github.com/agraris/nusantara-valid">Nusantara Valid</a>.</p>
+    </section>
+
+    <section class="center narrow">
+      <h2 class="page-title">Have something in mind?</h2>
+      <p>I'm looking for Unity and .NET work. I'm in Indonesia, and I work remotely.</p>
+      <p><a class="button" href={contact.href}>{contact.action}</a></p>
+    </section>
   </div>
 </Base>
