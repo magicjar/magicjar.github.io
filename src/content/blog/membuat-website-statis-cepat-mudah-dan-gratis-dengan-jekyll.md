@@ -83,7 +83,7 @@ Jalan paling mudah untuk menjalankan Jekyll di Windows adalah dengan menginstall
     jekyll serve
     ```
 
-5. Buka browser dan pergi ke [localhost:4000](localhost:4000)
+5. Buka browser dan pergi ke [localhost:4000](http://localhost:4000)
 
 ### Membuat postingan baru
 
