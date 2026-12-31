@@ -2,13 +2,14 @@
 name: Fajar Setya Budi
 greetings: Hello, I'm Fajar!
 introduction: >-
-  A creative and dynamic game developer with 5 years of experiences in making games. 
-  I am excellent in working with team or solo to achieve targets on time and capable 
-  of turning your imagination into a playable game.
+  Unity game programmer with experience taking games from first prototype to store release.
+  At Algorocks I designed the systems behind DADOO, an online multiplayer game that won
+  Best Made in Indonesia in Google Play's Best of 2024, and shipped Mini Tank Mayhem on PC and Xbox Series X|S.
+  I work in C# across gameplay, multiplayer, platform integration and build automation.
 picture: /assets/images/pp.jpg
 picture_big: /assets/images/DSC_0523.jpg
 occupation: Game Developer
-last_update: 19 March 2022
+last_update: 31 December 2026
 
 personalinfo:
   show: true
@@ -50,6 +51,14 @@ skills:
       #   stats: 30
       # - name: GameMaker Studio
       #   stats: 20
+    - category: Multiplayer, Platforms and DevOps
+      skill:
+      - name: Photon PUN 2
+      - name: PlayFab
+      - name: Steam and Microsoft Store publishing
+      - name: Xbox Series X|S publishing
+      - name: GitHub Actions (self-hosted runner)
+      - name: GameCI
     - category: Coding
       skill:
       - name: C#
@@ -80,6 +89,29 @@ skills:
 experience:
   show: true
   lists:
+  - job: Senior Game Programmer at Algorocks
+    active: Apr 2022 - Dec 2026
+    company:
+    - name: Career progression
+      job_description: >-
+        Game Programmer (2022 - 2023), Lead Programmer (2024), Senior Game Programmer (2025 - 2026).
+    - name: DADOO (Android, iOS, PC)
+      job_description: >-
+        Started as the only programmer and designed the underlying systems of this online multiplayer game.
+        Built real-time matches with Photon PUN 2 and the online backend with PlayFab, including reconnecting
+        dropped players and restoring their match. Created an extensible skill card system and handled the differences between all platforms.
+        The game won Best Made in Indonesia in Google Play's Best of 2024.
+    - name: Mini Tank Mayhem (Steam, Microsoft Store, Xbox Series X|S)
+      job_description: >-
+        Built card effects, behaviours, UI, animations, debugging tools and analytics on top of the team's core card system.
+        Designed a platform layer for achievements and store features, so a new store can be added
+        without changing game code. Implemented cloud saves and published the game to each store.
+    - name: Grammarian Ltd (Windows, Android, iOS)
+      job_description: >-
+        Maintained this existing game, which was recognised in Google Play's Best of 2022.
+    - name: Build and release automation
+      job_description: >-
+        Automated most builds and store uploads, plus tester notifications, for DADOO and Mini Tank Mayhem, first with GameCI and later on a self-hosted GitHub runner.
   - job: Solo Game Developer
     active: 2017 - Present
     company:
