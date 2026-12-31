@@ -17,12 +17,20 @@ title: magicjar
 slogan: Your one-stop cookding solution.
 email: fajarsetya@live.com
 description: >- # this means to ignore newlines until "baseurl:"
-  Seorang pembuat website, game, dll yang siap dan ingin berbagi untuk siapa saja.
+  Portfolio of Fajar Setya Budi, a Unity game developer and C#/.NET developer based in Indonesia.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://magicjar.github.io" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://jar.web.id" # the base hostname & protocol for your site, e.g. http://example.com
 copyright: "&copy; 2020 | FJRSTY."
 date_format: "%-d %b %Y"
-lang: id
+lang: en
+
+# Blog posts are written in Indonesian
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      lang: id
 
 # Analytics setting
 google_analytics_id:
@@ -58,6 +66,7 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-paginate
+  - jekyll-sitemap
 sass:
   sass_dir: _sass
   style: compressed
