@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, experience, skills, education, certificates } from '../data/cv';
+const bare = (u: string) => u.replace('https://', '');
+---
+
+<Base title="CV" description={`CV of ${profile.name}, ${profile.title}.`}>
+  <article class="wrap page cv">
+    <header>
+      <div>
+        <h1>{profile.name}</h1>
+        <p class="lead">{profile.title}</p>
+      </div>
+      <ul class="plain">
+        <li>{profile.location}</li>
+        {profile.email && <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>}
+        <li><a href={profile.linkedin}>{bare(profile.linkedin)}</a></li>
+        <li><a href={profile.github}>{bare(profile.github)}</a></li>
+        <li class="print-only">{profile.site}</li>
+      </ul>
+    </header>
+    <p>{profile.intro}</p>
+    <p class="meta no-print">To save a PDF, print this page. It has its own print layout.</p>
+
+    <section>
+      <h2>Experience</h2>
+      {experience.map((job) => (
+        <div class="job">
+          <h3>{job.title}{job.company && `, ${job.company}`}</h3>
+          <p class="meta">{job.period}</p>
+          {job.note && <p class="meta">{job.note}</p>}
+          {job.groups.map((g) => (
+            <div class="job-group">
+              {g.name && <h4>{g.name}{g.detail && <span class="meta"> ({g.detail})</span>}</h4>}
+              <ul>{g.points.map((p) => <li>{p}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">{skills.map((s) => <div><dt>{s.name}</dt><dd>{s.items.join(', ')}</dd></div>)}</dl>
+    </section>
+    <section>
+      <h2>Education and certificates</h2>
+      <p><strong>{education.degree}</strong><br />{education.school}, {education.period}</p>
+      <ul>{certificates.map((c) => <li><a href={c.url}>{c.title}</a>, {c.issuer}, {c.year}</li>)}</ul>
+    </section>
+  </article>
+</Base>
