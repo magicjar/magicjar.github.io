@@ -25,5 +25,5 @@ A roguelike deck-building tower defense game where you command a mini-tank again
 - Built card effects, behaviours, UI, code-driven animations, debugging tools and analytics on top of the team's core card system.
 - Designed a platform layer for achievements and store features. Supporting another store means adding one integration, not changing game code.
 - Implemented cloud saves.
-- Published the game on Steam, the Microsoft Store and Xbox Series X|S.
+- Published the game on Steam, the Microsoft Store and Xbox Series X\|S.
 - Automated Steam builds, uploads and tester notifications, first with GameCI and later on a self-hosted GitHub runner. Microsoft Store and Xbox builds remained manual.
