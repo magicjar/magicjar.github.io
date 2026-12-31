@@ -46,7 +46,7 @@ export const experience = [
         name: 'Release automation and maintenance',
         detail: '',
         points: [
-          'Automated most builds, store uploads and tester notifications with GameCI and GitHub Actions.',
+          'Automated most builds, store uploads and tester notifications, first with GameCI and later on a self-hosted GitHub Actions runner.',
           "Maintained Grammarian Ltd, an existing game recognised in Google Play's Best of 2022.",
         ],
       },
@@ -62,7 +62,7 @@ export const experience = [
         name: '',
         detail: '',
         points: [
-          'Made five Android games in Unity, including Crazy Pedicab Driver and Animal Drifter.',
+          'Made five Android games in Unity: Crazy Pedicab Driver, Animal Drifter, The Shape?, Storming Area 15 and Underdwellers.',
           'Designed and built two web applications on my own using C#, .NET and ABP Framework.',
           'Published open-source tools, including ABP Localization Sync (C#) and Nusantara Valid (TypeScript).',
         ],
