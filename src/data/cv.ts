@@ -64,6 +64,7 @@ export const experience = [
         points: [
           'Made five Android games in Unity: Crazy Pedicab Driver, Animal Drifter, The Shape?, Storming Area 15 and Underdwellers.',
           'Designed and built two web applications on my own using C#, .NET and ABP Framework.',
+          'Integrated the OpenAI API into both, and use AI coding tools throughout development.',
           'Published open-source tools, including ABP Localization Sync (C#) and Nusantara Valid (TypeScript).',
         ],
       },
@@ -76,6 +77,7 @@ export const skills = [
   { name: 'Publishing', items: ['Google Play', 'App Store', 'Steam', 'Microsoft Store', 'Xbox Series X|S'] },
   { name: 'DevOps', items: ['GitHub Actions', 'GameCI', 'Git'] },
   { name: 'Web', items: ['.NET', 'ASP.NET', 'ABP Framework', 'JavaScript', 'TypeScript', 'PHP', 'HTML', 'CSS'] },
+  { name: 'AI', items: ['OpenAI API', 'Claude', 'OpenCode'] },
   { name: 'Art tools', items: ['Blender', 'Photoshop', 'CorelDRAW'] },
   { name: 'Languages', items: ['Indonesian (native)', 'English (intermediate)'] },
 ];
