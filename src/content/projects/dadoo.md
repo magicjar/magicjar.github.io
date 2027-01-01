@@ -40,7 +40,9 @@ It has over 100K downloads on Google Play and a 4.7 rating.
 
 ## What I did
 
-- Started as the project's only programmer and designed its underlying systems.
+I started as the project's only programmer. We had no strict roles at Algorocks, so once there were more of us, we often worked on the same features. These are the parts I worked on.
+
+- Designed the underlying systems.
 - Built real-time matches with Photon PUN 2, including bots.
 - Built the online backend with PlayFab: accounts, shop, currency, rewards, leaderboards, matchmaking and events.
 - Wrote the Azure Functions behind the PlayFab integration. The web team handled the Azure setup.

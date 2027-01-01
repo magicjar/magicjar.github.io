@@ -35,7 +35,9 @@ It's rated Very Positive on Steam, with 88% positive reviews.
 
 ## What I did
 
-- Built card effects, behaviours, UI, code-driven animations, debugging tools and analytics on top of the team's core card system.
+We had no strict roles at Algorocks, so the programmers often worked on the same features. These are the parts I worked on.
+
+- Worked on card effects and behaviours, UI, code-driven animations, debugging tools and analytics.
 - Designed a platform layer for achievements and store features. Supporting another store means adding one integration, not changing game code.
 - Implemented cloud saves.
 - Published the game on Steam, the Microsoft Store and Xbox Series X\|S.
