@@ -19,14 +19,14 @@ export const experience = [
     title: 'Senior Game Programmer',
     company: 'Algorocks',
     period: 'Apr 2022 – Dec 2026',
-    note: 'Game Programmer (2022–2023), Lead Programmer (2024), Senior Game Programmer (2025–2026)',
+    note: 'Game Programmer (2022–2023), Lead Programmer (2024), Senior Game Programmer (2025–2026). We had no strict roles, so programmers often worked on the same features.',
     groups: [
       {
         name: 'Mini Tank Mayhem',
         detail: 'Steam, Microsoft Store, Xbox Series X|S',
         result: 'Rated Very Positive on Steam, 88% positive reviews',
         points: [
-          "Built card effects, UI, animations, debugging tools and analytics on top of the team's core card system.",
+          "Worked with the other programmers on cards, UI, animations, debugging tools and analytics.",
           "Designed a platform layer for achievements and store features, so adding a store doesn't mean changing game code.",
           'Implemented cloud saves and published the game to each store.',
         ],
@@ -48,7 +48,7 @@ export const experience = [
         detail: '',
         points: [
           'Automated most builds, store uploads and tester notifications, first with GameCI and later on a self-hosted GitHub Actions runner.',
-          "Maintained Grammarian Ltd, an existing game recognised in Google Play's Best of 2022.",
+          'Did occasional maintenance on Grammarian Ltd, an existing game: bug fixes and Google Play updates.',
         ],
       },
     ],
