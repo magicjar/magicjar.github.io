@@ -85,7 +85,7 @@ export const skills = [
 ];
 
 export const education = {
-  degree: "Bachelor's degree in Information Technology (S.Kom)",
+  degree: "Bachelor's degree in Informatics (Teknik Informatika, S.Kom)",
   school: 'STMIK AMIKOM Yogyakarta',
   period: '2012 – 2016',
 };
